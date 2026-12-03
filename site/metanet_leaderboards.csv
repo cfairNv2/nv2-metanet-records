@@ -71,14 +71,14 @@
 000007,9,golfkid,6360,false,ok
 000008,0,V3L0C1T4,7490,true,ok
 000008,1,Viper N,7490,false,ok
-000008,2,jp27ace,7489,false,ok
-000008,3,kkstrong,7489,false,ok
-000008,4,EddyMataGallos,7489,false,ok
-000008,5,White Whale,7489,false,ok
-000008,6,dotone,7489,false,ok
-000008,7,spertox81,7489,false,ok
-000008,8,danielr,7488,false,ok
-000008,9,Meta_Ing,7488,false,ok
+000008,2,Thisguy248,7490,false,ok
+000008,3,jp27ace,7489,false,ok
+000008,4,kkstrong,7489,false,ok
+000008,5,EddyMataGallos,7489,false,ok
+000008,6,White Whale,7489,false,ok
+000008,7,dotone,7489,false,ok
+000008,8,spertox81,7489,false,ok
+000008,9,danielr,7488,false,ok
 000009,0,oxymoron93,13710,true,ok
 000009,1,EddyMataGallos,13701,false,ok
 000009,2,shomman,13676,false,ok
@@ -126,9 +126,9 @@
 000013,4,EddyMataGallos,8224,false,ok
 000013,5,BtoasterBoy,8224,false,ok
 000013,6,swaqbtzg,8224,false,ok
-000013,7,danielr,8223,false,ok
-000013,8,nimbus11,8223,false,ok
-000013,9,Kool,8222,false,ok
+000013,7,Thisguy248,8224,false,ok
+000013,8,danielr,8223,false,ok
+000013,9,nimbus11,8223,false,ok
 000014,0,EddyMataGallos,6601,true,ok
 000014,1,spertox81,6600,false,ok
 000014,2,Thisguy248,6599,false,ok
@@ -156,19 +156,19 @@
 000016,4,mohit_ghune,11035,false,ok
 000016,5,V3L0C1T4,11027,false,ok
 000016,6,spertox81,11022,false,ok
-000016,7,oxymoron93,11009,false,ok
-000016,8,kkstrong,11004,false,ok
-000016,9,Kool,10975,false,ok
+000016,7,Thisguy248,11014,false,ok
+000016,8,oxymoron93,11009,false,ok
+000016,9,kkstrong,11004,false,ok
 000017,0,oxymoron93,10030,true,ok
 000017,1,shomman,9982,false,ok
 000017,2,spertox81,9982,false,ok
 000017,3,White Whale,9976,false,ok
 000017,4,EddyMataGallos,9902,false,ok
 000017,5,danielr,9882,false,ok
-000017,6,golfkid,9829,false,ok
-000017,7,V3L0C1T4,9814,false,ok
-000017,8,BtoasterBoy,9722,false,ok
-000017,9,jp27ace,9702,false,ok
+000017,6,Thisguy248,9848,false,ok
+000017,7,golfkid,9829,false,ok
+000017,8,V3L0C1T4,9814,false,ok
+000017,9,BtoasterBoy,9722,false,ok
 000018,0,golfkid,10526,true,ok
 000018,1,spertox81,10521,false,ok
 000018,2,oxymoron93,10519,false,ok
@@ -186,19 +186,19 @@
 000019,4,MucsBryh,7161,false,ok
 000019,5,kkstrong,7160,false,ok
 000019,6,V3L0C1T4,7159,false,ok
-000019,7,danielr,7155,false,ok
-000019,8,oxymoron93,7155,false,ok
-000019,9,jp27ace,7154,false,ok
-000020,0,spertox81,6828,true,ok
-000020,1,oxymoron93,6817,false,ok
-000020,2,golfkid,6806,false,ok
-000020,3,EddyMataGallos,6804,false,ok
-000020,4,danielr,6801,false,ok
-000020,5,Giant Joe,6801,false,ok
-000020,6,xela,6798,false,ok
-000020,7,MucsBryh,6797,false,ok
-000020,8,swaqbtzg,6794,false,ok
-000020,9,Pure,6793,false,ok
+000019,7,Thisguy248,7156,false,ok
+000019,8,danielr,7155,false,ok
+000019,9,oxymoron93,7155,false,ok
+000020,0,Thisguy248,6830,true,ok
+000020,1,spertox81,6828,false,ok
+000020,2,oxymoron93,6817,false,ok
+000020,3,golfkid,6806,false,ok
+000020,4,EddyMataGallos,6804,false,ok
+000020,5,danielr,6801,false,ok
+000020,6,Giant Joe,6801,false,ok
+000020,7,xela,6798,false,ok
+000020,8,MucsBryh,6797,false,ok
+000020,9,swaqbtzg,6794,false,ok
 000021,0,oxymoron93,7002,true,ok
 000021,1,Oleary15,6999,false,ok
 000021,2,shomman,6995,false,ok
@@ -237,8 +237,8 @@
 000024,5,Gnarcissist,6439,false,ok
 000024,6,oxymoron93,6435,false,ok
 000024,7,Cfair,6435,false,ok
-000024,8,swaqbtzg,6434,false,ok
-000024,9,V3L0C1T4,6420,false,ok
+000024,8,Thisguy248,6435,false,ok
+000024,9,swaqbtzg,6434,false,ok
 000025,0,oxymoron93,11533,true,ok
 000025,1,BtoasterBoy,11496,false,ok
 000025,2,shomman,11493,false,ok
@@ -258,7 +258,7 @@
 000026,6,oxymoron93,9823,false,ok
 000026,7,White Whale,9822,false,ok
 000026,8,shomman,9822,false,ok
-000026,9,dotone,9818,false,ok
+000026,9,Thisguy248,9820,false,ok
 000027,0,oxymoron93,6899,true,ok
 000027,1,spertox81,6883,false,ok
 000027,2,YaxMin,6882,false,ok
@@ -284,17 +284,17 @@
 000029,2,shomman,3944,false,ok
 000029,3,oxymoron93,3943,false,ok
 000029,4,EddyMataGallos,3927,false,ok
-000029,5,jp27ace,3914,false,ok
-000029,6,swaqbtzg,3913,false,ok
-000029,7,SimonPL,3910,false,ok
-000029,8,VitruVianNinja,3906,false,ok
-000029,9,vendara,3905,false,ok
+000029,5,Thisguy248,3923,false,ok
+000029,6,jp27ace,3914,false,ok
+000029,7,swaqbtzg,3913,false,ok
+000029,8,SimonPL,3910,false,ok
+000029,9,VitruVianNinja,3906,false,ok
 000030,0,oxymoron93,10416,true,ok
-000030,1,swaqbtzg,10375,false,ok
-000030,2,Oleary15,10374,false,ok
-000030,3,Shagbark,10374,false,ok
-000030,4,spertox81,10373,false,ok
-000030,5,Thisguy248,10366,false,ok
+000030,1,Thisguy248,10384,false,ok
+000030,2,swaqbtzg,10375,false,ok
+000030,3,Oleary15,10374,false,ok
+000030,4,Shagbark,10374,false,ok
+000030,5,spertox81,10373,false,ok
 000030,6,shomman,10357,false,ok
 000030,7,jp27ace,10352,false,ok
 000030,8,Gnarcissist,10341,false,ok
@@ -312,10 +312,10 @@
 000032,0,oxymoron93,8437,true,ok
 000032,1,spertox81,8430,false,ok
 000032,2,shomman,8427,false,ok
-000032,3,getpucht,8410,false,ok
-000032,4,EddyMataGallos,8393,false,ok
-000032,5,golfkid,8387,false,ok
-000032,6,Thisguy248,8363,false,ok
+000032,3,Thisguy248,8419,false,ok
+000032,4,getpucht,8410,false,ok
+000032,5,EddyMataGallos,8393,false,ok
+000032,6,golfkid,8387,false,ok
 000032,7,swaqbtzg,8349,false,ok
 000032,8,Cfair,8344,false,ok
 000032,9,Gnarcissist,8343,false,ok
@@ -365,30 +365,30 @@
 000037,3,shomman,6337,false,ok
 000037,4,kkstrong,6326,false,ok
 000037,5,MucsBryh,6326,false,ok
-000037,6,Giant Joe,6320,false,ok
-000037,7,getpucht,6319,false,ok
-000037,8,Kool,6317,false,ok
-000037,9,mohit_ghune,6312,false,ok
+000037,6,Thisguy248,6321,false,ok
+000037,7,Giant Joe,6320,false,ok
+000037,8,getpucht,6319,false,ok
+000037,9,Kool,6317,false,ok
 000038,0,V3L0C1T4,7449,true,ok
 000038,1,shomman,7447,false,ok
 000038,2,EddyMataGallos,7443,false,ok
 000038,3,oxymoron93,7434,false,ok
-000038,4,swaqbtzg,7420,false,ok
-000038,5,spertox81,7420,false,ok
-000038,6,l8_Rabbit,7419,false,ok
-000038,7,danielr,7418,false,ok
-000038,8,Yoke300,7406,false,ok
-000038,9,getpucht,7394,false,ok
+000038,4,Thisguy248,7428,false,ok
+000038,5,swaqbtzg,7420,false,ok
+000038,6,spertox81,7420,false,ok
+000038,7,l8_Rabbit,7419,false,ok
+000038,8,danielr,7418,false,ok
+000038,9,Yoke300,7406,false,ok
 000039,0,oxymoron93,8200,true,ok
 000039,1,spertox81,8192,false,ok
 000039,2,EddyMataGallos,8190,false,ok
 000039,3,xela,8189,false,ok
-000039,4,Cfair,8184,false,ok
-000039,5,Gnarcissist,8183,false,ok
-000039,6,jp27ace,8178,false,ok
-000039,7,V3L0C1T4,8178,false,ok
-000039,8,shomman,8175,false,ok
-000039,9,VitruVianNinja,8165,false,ok
+000039,4,Thisguy248,8189,false,ok
+000039,5,Cfair,8184,false,ok
+000039,6,Gnarcissist,8183,false,ok
+000039,7,jp27ace,8178,false,ok
+000039,8,V3L0C1T4,8178,false,ok
+000039,9,shomman,8175,false,ok
 000040,0,spertox81,8191,true,ok
 000040,1,oxymoron93,8118,false,ok
 000040,2,V3L0C1T4,8025,false,ok
@@ -503,12 +503,12 @@
 000051,1,spertox81,13624,false,ok
 000051,2,EddyMataGallos,13623,false,ok
 000051,3,V3L0C1T4,13612,false,ok
-000051,4,SimonPL,13610,false,ok
-000051,5,shomman,13609,false,ok
-000051,6,golfkid,13601,false,ok
-000051,7,dotone,13590,false,ok
-000051,8,swaqbtzg,13590,false,ok
-000051,9,danielr,13588,false,ok
+000051,4,Thisguy248,13611,false,ok
+000051,5,SimonPL,13610,false,ok
+000051,6,shomman,13609,false,ok
+000051,7,golfkid,13601,false,ok
+000051,8,dotone,13590,false,ok
+000051,9,swaqbtzg,13590,false,ok
 000052,0,spertox81,4655,true,ok
 000052,1,EddyMataGallos,4654,false,ok
 000052,2,jp27ace,4654,false,ok
@@ -552,23 +552,23 @@
 000056,0,spertox81,5899,true,ok
 000056,1,Giant Joe,5897,false,ok
 000056,2,oxymoron93,5894,false,ok
-000056,3,EddyMataGallos,5890,false,ok
-000056,4,mohit_ghune,5889,false,ok
-000056,5,xela,5887,false,ok
-000056,6,VitruVianNinja,5886,false,ok
-000056,7,swaqbtzg,5886,false,ok
-000056,8,KoopaTroopa,5884,false,ok
-000056,9,jp27ace,5882,false,ok
+000056,3,Thisguy248,5892,false,ok
+000056,4,EddyMataGallos,5890,false,ok
+000056,5,mohit_ghune,5889,false,ok
+000056,6,xela,5887,false,ok
+000056,7,VitruVianNinja,5886,false,ok
+000056,8,swaqbtzg,5886,false,ok
+000056,9,KoopaTroopa,5884,false,ok
 000057,0,oxymoron93,6931,true,ok
 000057,1,shomman,6927,false,ok
 000057,2,EddyMataGallos,6851,false,ok
 000057,3,l8_Rabbit,6850,false,ok
 000057,4,jp27ace,6848,false,ok
-000057,5,Gnarcissist,6846,false,ok
-000057,6,flammer,6844,false,ok
-000057,7,kkstrong,6841,false,ok
-000057,8,Rallph82,6837,false,ok
-000057,9,Phurix,6835,false,ok
+000057,5,Thisguy248,6848,false,ok
+000057,6,Gnarcissist,6846,false,ok
+000057,7,flammer,6844,false,ok
+000057,8,kkstrong,6841,false,ok
+000057,9,Rallph82,6837,false,ok
 000058,0,oxymoron93,7097,true,ok
 000058,1,EddyMataGallos,7095,false,ok
 000058,2,getpucht,7094,false,ok
@@ -615,10 +615,10 @@
 000062,3,mohit_ghune,5882,false,ok
 000062,4,White Whale,5880,false,ok
 000062,5,Oleary15,5873,false,ok
-000062,6,MucsBryh,5870,false,ok
-000062,7,oxymoron93,5864,false,ok
-000062,8,jp27ace,5863,false,ok
-000062,9,Crazyant,5849,false,ok
+000062,6,Thisguy248,5873,false,ok
+000062,7,MucsBryh,5870,false,ok
+000062,8,oxymoron93,5864,false,ok
+000062,9,jp27ace,5863,false,ok
 000063,0,shomman,7335,true,ok
 000063,1,getpucht,7329,false,ok
 000063,2,V3L0C1T4,7329,false,ok
@@ -647,8 +647,8 @@
 000065,5,Oleary15,8709,false,ok
 000065,6,KoopaTroopa,8701,false,ok
 000065,7,swaqbtzg,8698,false,ok
-000065,8,Gnarcissist,8684,false,ok
-000065,9,Giant Joe,8683,false,ok
+000065,8,Thisguy248,8686,false,ok
+000065,9,Gnarcissist,8684,false,ok
 000066,0,EddyMataGallos,6684,true,ok
 000066,1,oxymoron93,6682,false,ok
 000066,2,mohit_ghune,6679,false,ok
@@ -675,10 +675,10 @@
 000068,3,mohit_ghune,5925,false,ok
 000068,4,EddyMataGallos,5921,false,ok
 000068,5,jp27ace,5920,false,ok
-000068,6,MucsBryh,5916,false,ok
-000068,7,grydx2,5914,false,ok
-000068,8,kkstrong,5903,false,ok
-000068,9,feesler,5899,false,ok
+000068,6,Thisguy248,5917,false,ok
+000068,7,MucsBryh,5916,false,ok
+000068,8,grydx2,5914,false,ok
+000068,9,kkstrong,5903,false,ok
 000069,0,swipenet,8216,true,ok
 000069,1,EddyMataGallos,8216,false,ok
 000069,2,oxymoron93,8216,false,ok
@@ -705,10 +705,10 @@
 000071,3,Nahoj,4850,false,ok
 000071,4,shomman,4850,false,ok
 000071,5,KoopaTroopa,4849,false,ok
-000071,6,jp27ace,4843,false,ok
-000071,7,EddyMataGallos,4843,false,ok
-000071,8,Gnarcissist,4843,false,ok
-000071,9,White Whale,4835,false,ok
+000071,6,Thisguy248,4846,false,ok
+000071,7,jp27ace,4843,false,ok
+000071,8,EddyMataGallos,4843,false,ok
+000071,9,Gnarcissist,4843,false,ok
 000072,0,oxymoron93,10627,true,ok
 000072,1,mohit_ghune,10619,false,ok
 000072,2,V3L0C1T4,10598,false,ok
@@ -742,13 +742,13 @@
 000075,0,EddyMataGallos,5612,true,ok
 000075,1,oxymoron93,5612,false,ok
 000075,2,shomman,5610,false,ok
-000075,3,Giant Joe,5603,false,ok
-000075,4,kkstrong,5602,false,ok
-000075,5,White Whale,5602,false,ok
-000075,6,Crazyant,5598,false,ok
-000075,7,danielr,5595,false,ok
-000075,8,swaqbtzg,5595,false,ok
-000075,9,mohit_ghune,5593,false,ok
+000075,3,Thisguy248,5606,false,ok
+000075,4,Giant Joe,5603,false,ok
+000075,5,kkstrong,5602,false,ok
+000075,6,White Whale,5602,false,ok
+000075,7,Crazyant,5598,false,ok
+000075,8,danielr,5595,false,ok
+000075,9,swaqbtzg,5595,false,ok
 000076,0,EddyMataGallos,6671,true,ok
 000076,1,shomman,6670,false,ok
 000076,2,V3L0C1T4,6644,false,ok
@@ -767,8 +767,8 @@
 000077,5,kkstrong,7129,false,ok
 000077,6,thejumper741,7129,false,ok
 000077,7,White Whale,7128,false,ok
-000077,8,Nahoj,7126,false,ok
-000077,9,acran,7126,false,ok
+000077,8,Thisguy248,7127,false,ok
+000077,9,Nahoj,7126,false,ok
 000078,0,Giant Joe,6177,true,ok
 000078,1,oxymoron93,6159,false,ok
 000078,2,White Whale,6157,false,ok
@@ -792,13 +792,13 @@
 000080,0,oxymoron93,9416,true,ok
 000080,1,golfkid,9414,false,ok
 000080,2,Smartin8411,9414,false,ok
-000080,3,White Whale,9413,false,ok
-000080,4,EddyMataGallos,9412,false,ok
-000080,5,shomman,9410,false,ok
-000080,6,swaqbtzg,9405,false,ok
-000080,7,MucsBryh,9403,false,ok
-000080,8,Jirka,9399,false,ok
-000080,9,BtoasterBoy,9397,false,ok
+000080,3,Thisguy248,9414,false,ok
+000080,4,White Whale,9413,false,ok
+000080,5,EddyMataGallos,9412,false,ok
+000080,6,shomman,9410,false,ok
+000080,7,swaqbtzg,9405,false,ok
+000080,8,MucsBryh,9403,false,ok
+000080,9,Jirka,9399,false,ok
 000081,0,EddyMataGallos,6350,true,ok
 000081,1,oxymoron93,6350,false,ok
 000081,2,White Whale,6349,false,ok
@@ -914,11 +914,11 @@
 000092,2,oxymoron93,6798,false,ok
 000092,3,danielr,6794,false,ok
 000092,4,EddyMataGallos,6794,false,ok
-000092,5,dotone,6792,false,ok
-000092,6,jp27ace,6791,false,ok
-000092,7,White Whale,6791,false,ok
-000092,8,Ben Schultz,6790,false,ok
-000092,9,kkstrong,6790,false,ok
+000092,5,Thisguy248,6793,false,ok
+000092,6,dotone,6792,false,ok
+000092,7,jp27ace,6791,false,ok
+000092,8,White Whale,6791,false,ok
+000092,9,Ben Schultz,6790,false,ok
 000093,0,oxymoron93,7937,true,ok
 000093,1,Thisguy248,7936,false,ok
 000093,2,shomman,7901,false,ok
@@ -1104,11 +1104,11 @@
 000111,2,kkstrong,6442,false,ok
 000111,3,V3L0C1T4,6429,false,ok
 000111,4,Zapmeister,6427,false,ok
-000111,5,EddyMataGallos,6424,false,ok
-000111,6,jp27ace,6423,false,ok
-000111,7,Wain,6422,false,ok
-000111,8,Kh4l3tH,6409,false,ok
-000111,9,danielr,6408,false,ok
+000111,5,Thisguy248,6426,false,ok
+000111,6,EddyMataGallos,6424,false,ok
+000111,7,jp27ace,6423,false,ok
+000111,8,Wain,6422,false,ok
+000111,9,Kh4l3tH,6409,false,ok
 000112,0,oxymoron93,7002,true,ok
 000112,1,shomman,6988,false,ok
 000112,2,mohit_ghune,6980,false,ok
@@ -3759,26 +3759,26 @@
 000376,7,Threat,6018,false,ok
 000376,8,BtoasterBoy,6017,false,ok
 000376,9,Rallph82,6017,false,ok
-000377,0,oxymoron93,10951,true,ok
-000377,1,natakial2,10950,false,ok
-000377,2,spertox81,10946,false,ok
-000377,3,vector7,10888,false,ok
-000377,4,EddyMataGallos,10887,false,ok
-000377,5,jp27ace,10881,false,ok
-000377,6,Gnarcissist,10881,false,ok
-000377,7,danielr,10880,false,ok
-000377,8,xela,10856,false,ok
-000377,9,Threat,10856,false,ok
+000377,0,Thisguy248,10954,true,ok
+000377,1,oxymoron93,10951,false,ok
+000377,2,natakial2,10950,false,ok
+000377,3,spertox81,10946,false,ok
+000377,4,vector7,10888,false,ok
+000377,5,EddyMataGallos,10887,false,ok
+000377,6,jp27ace,10881,false,ok
+000377,7,Gnarcissist,10881,false,ok
+000377,8,danielr,10880,false,ok
+000377,9,xela,10856,false,ok
 000378,0,EddyMataGallos,8174,true,ok
 000378,1,oxymoron93,8174,false,ok
 000378,2,shomman,8174,false,ok
 000378,3,Smartin8411,8174,false,ok
-000378,4,kkstrong,8173,false,ok
-000378,5,V3L0C1T4,8173,false,ok
-000378,6,jp27ace,8172,false,ok
-000378,7,xela,8171,false,ok
-000378,8,danielr,8171,false,ok
-000378,9,Zapmeister,8170,false,ok
+000378,4,Thisguy248,8174,false,ok
+000378,5,kkstrong,8173,false,ok
+000378,6,V3L0C1T4,8173,false,ok
+000378,7,jp27ace,8172,false,ok
+000378,8,xela,8171,false,ok
+000378,9,danielr,8171,false,ok
 000379,0,shomman,8254,true,ok
 000379,1,kkstrong,8240,false,ok
 000379,2,oxymoron93,8170,false,ok
@@ -5265,10 +5265,10 @@
 000527,3,V3L0C1T4,8349,false,ok
 000527,4,BtoasterBoy,8349,false,ok
 000527,5,golfkid,8349,false,ok
-000527,6,EddyMataGallos,8348,false,ok
-000527,7,getpucht,8348,false,ok
-000527,8,jp27ace,8347,false,ok
-000527,9,Kh4l3tH,8345,false,ok
+000527,6,Thisguy248,8349,false,ok
+000527,7,EddyMataGallos,8348,false,ok
+000527,8,getpucht,8348,false,ok
+000527,9,jp27ace,8347,false,ok
 000528,0,V3L0C1T4,5504,true,ok
 000528,1,shomman,5486,false,ok
 000528,2,oxymoron93,5481,false,ok
@@ -5385,10 +5385,10 @@
 000539,3,oxymoron93,7234,false,ok
 000539,4,natakial2,7173,false,ok
 000539,5,EddyMataGallos,7134,false,ok
-000539,6,remm,7067,false,ok
-000539,7,BtoasterBoy,6887,false,ok
-000539,8,Yoke300,6860,false,ok
-000539,9,jp27ace,6819,false,ok
+000539,6,Thisguy248,7069,false,ok
+000539,7,remm,7067,false,ok
+000539,8,BtoasterBoy,6887,false,ok
+000539,9,Yoke300,6860,false,ok
 000540,0,Thisguy248,8926,true,ok
 000540,1,oxymoron93,8912,false,ok
 000540,2,shomman,8820,false,ok
@@ -5585,9 +5585,9 @@
 000559,3,golfkid,9068,false,ok
 000559,4,V3L0C1T4,9064,false,ok
 000559,5,Oleary15,9054,false,ok
-000559,6,EddyMataGallos,9046,false,ok
-000559,7,Thisguy248,9043,false,ok
-000559,8,swaqbtzg,9024,false,ok
+000559,6,swaqbtzg,9048,false,ok
+000559,7,EddyMataGallos,9046,false,ok
+000559,8,Thisguy248,9043,false,ok
 000559,9,kkstrong,9010,false,ok
 000560,0,Thisguy248,13408,true,ok
 000560,1,oxymoron93,13393,false,ok
@@ -5935,8 +5935,8 @@
 000594,3,Cfair,8557,false,ok
 000594,4,jp27ace,8556,false,ok
 000594,5,shomman,8556,false,ok
-000594,6,grydx2,8555,false,ok
-000594,7,swaqbtzg,8555,false,ok
+000594,6,swaqbtzg,8556,false,ok
+000594,7,grydx2,8555,false,ok
 000594,8,Zapmeister,8554,false,ok
 000594,9,EddyMataGallos,8551,false,ok
 000595,0,oxymoron93,7422,true,ok
