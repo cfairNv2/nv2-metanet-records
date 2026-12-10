@@ -22,7 +22,7 @@ Run from this folder after updating `Nv2 Stats.xlsx`:
 python .\build_user_leaderboards.py
 ```
 
-The builder reads only the `Level Data` sheet and writes player summaries to `site/user_leaderboards.json`. It writes level IDs, places, and frame gaps for Elite Levels and Lone Wolfs separately to `site/user_level_details.json`; the site loads that larger file only on those detail pages. It uses the player-name columns for places, checks whether column S is blank for Elite Levels, and checks whether column D is blank for Lone Wolfs. Numeric scores are used only to calculate the requested frames-behind-0th values.
+The builder reads only the `Level Data` sheet and writes player summaries to `site/user_leaderboards.json`. It writes Elite Levels and Lone Wolfs to `site/user_level_details.json` and groups the placement lists by player in `site/user-placements/`. The site loads the matching detail file only when opening a list. The builder uses the player-name columns for places, checks whether column S is blank for Elite Levels, and checks whether column D is blank for Lone Wolfs. The placement lists compare 0th with 1st and all other places with 0th.
 
 ## Preview locally
 
@@ -62,8 +62,8 @@ The site uses Uni 05_53 by Craig Kroeger / Miniml as a self-hosted webfont. Use 
 
 The account site at `https://cfairnv2.github.io/home` provides the short addresses.
 Its HTML entry points use the shared app, styles, images, and live static data
-from this repository's Pages deployment. The private updater continues to
-publish its existing four data files here; both addresses read those files.
+from this repository's Pages deployment. The private updater publishes the
+leaderboard data and player placement lists here for both addresses.
 The root site's HTML mirrors `site/index.html` and its fallback mirrors
 `site/404.html`; update those entry points when changing shared HTML markup.
 
@@ -71,6 +71,8 @@ The root site's HTML mirrors `site/index.html` and its fallback mirrors
 - `/metanet` and `/userlevel`: leaderboards
 - `/metanet/user/Cfair` and `/userlevel/user/Cfair`: player statistics
 - `/metanet/user/Cfair/0ths`: a player's Metanet 0th list
+- `/userlevel/user/Cfair/0ths`: a player's user-level 0th list
+- `/metanet/user/Cfair/place-5` and `/userlevel/user/Cfair/place-5`: a player's 5th-place lists
 - `/metanet/level/00-0`: a Metanet level leaderboard
 
 Other metrics use readable suffixes such as `/metanet/average-place` and

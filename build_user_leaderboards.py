@@ -17,7 +17,18 @@ WORKBOOK_PATH = ROOT / "Nv2 Stats.xlsx"
 OUTPUT_PATH = ROOT / "site" / "user_leaderboards.json"
 DETAILS_OUTPUT_PATH = ROOT / "site" / "user_level_details.json"
 METADATA_OUTPUT_PATH = ROOT / "site" / "site_metadata.json"
+PLACEMENT_OUTPUT_DIR = ROOT / "site" / "user-placements"
+PLACEMENT_SHARD_COUNT = 64
+PLACEMENT_OUTPUT_PATHS = tuple(PLACEMENT_OUTPUT_DIR / f"{index:02x}.json" for index in range(PLACEMENT_SHARD_COUNT))
 SHEET_NAME = "Level Data"
+
+
+def placement_shard(player_key: str) -> int:
+    # Keep in sync with the website and the daily updater.
+    shard = 0
+    for byte in player_key.encode("utf-8"):
+        shard = (shard * 31 + byte) % PLACEMENT_SHARD_COUNT
+    return shard
 
 
 def clean_name(value: object) -> str:
@@ -59,13 +70,14 @@ def export() -> tuple[int, int, int, int, str]:
                 continue
             seen_levels.add(level_id)
 
-            # B, D, ..., T contain the names for places 0 through 9. Numeric
-            # scores are used only for the requested frames-behind-0th detail.
+            # B, D, ..., T contain the names for places 0 through 9.
             # S is checked only for blankness for the Elite Levels rule.
             names = [clean_name(row[1 + place * 2]) for place in range(10)]
             score9_is_blank = row[18] is None or str(row[18]).strip() == ""
             second_place_is_blank = names[1] == ""
             zero_frames = numeric_frame(row[2])
+            first_frames = None if second_place_is_blank else numeric_frame(row[4])
+            zeroes_gap = zero_frames - first_frames if zero_frames is not None and first_frames is not None else None
 
             # Count each player once per level if a malformed row repeats a name.
             ranks_for_level: dict[str, tuple[str, int]] = {}
@@ -78,24 +90,31 @@ def export() -> tuple[int, int, int, int, str]:
                     ranks_for_level[key] = (name, place)
 
             for key, (name, place) in ranks_for_level.items():
-                profile = stats.setdefault(key, {
-                    "key": key,
-                    "names": Counter(),
-                    "zeroes": 0,
-                    "boards": 0,
-                    "points": 0,
-                    "placeTotal": 0,
-                    "eliteLevels": 0,
-                    "loneWolfs": 0,
-                    "placeCounts": [0] * 10,
-                    "eliteEntries": [],
-                    "loneWolfLevels": [],
-                })
+                profile = stats.get(key)
+                if profile is None:
+                    profile = stats[key] = {
+                        "key": key,
+                        "names": Counter(),
+                        "zeroes": 0,
+                        "boards": 0,
+                        "points": 0,
+                        "placeTotal": 0,
+                        "eliteLevels": 0,
+                        "loneWolfs": 0,
+                        "placeCounts": [0] * 10,
+                        "eliteEntries": [],
+                        "loneWolfLevels": [],
+                        "placements": [[] for _ in range(10)],
+                    }
                 profile["names"][name] += 1
                 profile["boards"] += 1
                 profile["points"] += 10 - place
                 profile["placeTotal"] += place
                 profile["placeCounts"][place] += 1
+                frames = numeric_frame(row[2 + place * 2])
+                behind_zero = frames - zero_frames if frames is not None and zero_frames is not None else None
+                frames_gap = zeroes_gap if place == 0 else behind_zero
+                profile["placements"][place].append((level_id, frames_gap))
                 if place == 0:
                     profile["zeroes"] += 1
                     if second_place_is_blank:
@@ -103,8 +122,6 @@ def export() -> tuple[int, int, int, int, str]:
                         profile["loneWolfLevels"].append(level_id)
                 if score9_is_blank:
                     profile["eliteLevels"] += 1
-                    player_frames = numeric_frame(row[2 + place * 2])
-                    behind_zero = player_frames - zero_frames if player_frames is not None and zero_frames is not None else None
                     profile["eliteEntries"].append({
                         "levelId": level_id,
                         "place": place,
@@ -116,6 +133,7 @@ def export() -> tuple[int, int, int, int, str]:
 
     players = []
     level_details = {}
+    placement_shards = [{} for _ in range(PLACEMENT_SHARD_COUNT)]
     for profile in stats.values():
         variants = profile.pop("names")
         profile["name"] = sorted(variants.items(), key=lambda item: (-item[1], item[0].casefold(), item[0]))[0][0]
@@ -123,6 +141,10 @@ def export() -> tuple[int, int, int, int, str]:
         profile["averagePlace"] = profile.pop("placeTotal") / boards if boards else None
         profile["eliteEntries"].sort(key=lambda entry: entry["levelId"])
         profile["loneWolfLevels"].sort()
+        placements = profile.pop("placements")
+        for entries in placements:
+            entries.sort(key=lambda entry: entry[0])
+        placement_shards[placement_shard(profile["key"])][profile["key"]] = placements
         if profile["eliteEntries"] or profile["loneWolfLevels"]:
             level_details[profile["key"]] = {
                 "elite": [[entry["levelId"], entry["place"], entry["framesBehindZero"]] for entry in profile.pop("eliteEntries")],
@@ -141,6 +163,11 @@ def export() -> tuple[int, int, int, int, str]:
     with DETAILS_OUTPUT_PATH.open("w", encoding="utf-8", newline="\n") as output_file:
         json.dump({"players": level_details}, output_file, ensure_ascii=False, separators=(",", ":"))
         output_file.write("\n")
+    PLACEMENT_OUTPUT_DIR.mkdir(exist_ok=True)
+    for filename, shard in zip(PLACEMENT_OUTPUT_PATHS, placement_shards):
+        with filename.open("w", encoding="utf-8", newline="\n") as output_file:
+            json.dump({"players": shard}, output_file, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+            output_file.write("\n")
     last_updated = update_last_updated(METADATA_OUTPUT_PATH)
 
     return len(seen_levels), len(players), duplicate_levels, len(level_details), last_updated
@@ -150,7 +177,7 @@ def publish_user_data() -> bool:
     """Commit only the generated site data and push it for GitHub Pages."""
     files = [
         path.resolve().relative_to(ROOT).as_posix()
-        for path in (OUTPUT_PATH, DETAILS_OUTPUT_PATH, METADATA_OUTPUT_PATH)
+        for path in (OUTPUT_PATH, DETAILS_OUTPUT_PATH, METADATA_OUTPUT_PATH, *PLACEMENT_OUTPUT_PATHS)
     ]
     try:
         subprocess.run(
@@ -191,7 +218,7 @@ def publish_user_data() -> bool:
 
 if __name__ == "__main__":
     level_count, player_count, duplicate_count, detail_count, last_updated = export()
-    print(f"Saved {OUTPUT_PATH} and {DETAILS_OUTPUT_PATH}")
+    print(f"Saved {OUTPUT_PATH}, {DETAILS_OUTPUT_PATH}, and placement files in {PLACEMENT_OUTPUT_DIR}")
     print(f"User levels: {level_count:,}; players: {player_count:,}; duplicate level rows skipped: {duplicate_count:,}")
     print(f"Last updated: {last_updated}")
     print(f"Summary size: {OUTPUT_PATH.stat().st_size:,} bytes")

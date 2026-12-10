@@ -170,6 +170,7 @@ let state = currentState();
 let datasets = { metanet: [], user: [] };
 let levelRecords = new Map();
 let userLevelDetails = {};
+let userPlacements = null;
 let metanetLevelMetadata = {};
 let metanetLevelCatalog = [];
 let metanetLevelById = new Map();
@@ -185,6 +186,22 @@ function playerUrl(player, nextState = state) {
 
 function playerLevelsUrl(player, list, nextState = state) {
   return window.Nv2Routes.url("player-levels", nextState, { id: player.name || player.key, list });
+}
+
+function placementFromList(list) {
+  const match = /^place-([0-9])$/.exec(list);
+  return match ? Number(match[1]) : null;
+}
+
+function userPlacementFromList(list) {
+  return list === "zeroes" ? 0 : placementFromList(list);
+}
+
+function userPlacementPath(playerKey) {
+  // Use the same UTF-8 hash as the placement exporter so each list loads one shard.
+  let shard = 0;
+  for (const byte of new TextEncoder().encode(playerKey)) shard = (shard * 31 + byte) % 64;
+  return `user-placements/${shard.toString(16).padStart(2, "0")}.json`;
 }
 
 function levelUrl(levelId) {
@@ -253,8 +270,8 @@ function playerMetricRank(player, board, viewState = state) {
   return position < 0 ? "—" : placeLabel(position);
 }
 
-function renderPlaceHistogram(counts) {
-  const places = Array.isArray(counts) ? counts : Array(10).fill(0);
+function renderPlaceHistogram(player) {
+  const places = Array.isArray(player.placeCounts) ? player.placeCounts : Array(10).fill(0);
   const chartWidth = 1000;
   const baseline = 238;
   const maxBarHeight = 162;
@@ -262,7 +279,6 @@ function renderPlaceHistogram(counts) {
   const slotWidth = 95;
   const barWidth = 52;
   const maxCount = Math.max(1, ...places.map((count) => Number(count) || 0));
-  const description = places.map((count, place) => `${placeLabel(place)}: ${numberFormat.format(count)} boards`).join("; ");
   const gridLines = [0.25, 0.5, 0.75, 1].map((fraction) => {
     const y = baseline - maxBarHeight * fraction;
     return `<line class="histogram-gridline" x1="20" y1="${y}" x2="980" y2="${y}" />`;
@@ -274,19 +290,21 @@ function renderPlaceHistogram(counts) {
     const y = baseline - height;
     const labelY = Math.max(44, y - 11);
     const center = x + barWidth / 2;
-    return `<g class="histogram-bar-group">
+    const label = placeLabel(place);
+    const list = state.levelset === "user" && place === 0 ? "zeroes" : `place-${place}`;
+    const hitY = labelY - 20;
+    return `<a class="histogram-link" href="${playerLevelsUrl(player, list)}" tabindex="0" aria-label="${label}: ${numberFormat.format(count)} ${count === 1 ? "board" : "boards"}">
+      <rect class="histogram-hit-area" x="${plotLeft + place * slotWidth}" y="${hitY}" width="${slotWidth}" height="${289 - hitY}" />
       <rect class="histogram-bar" x="${x}" y="${y}" width="${barWidth}" height="${height}" />
       <text class="histogram-value" x="${center}" y="${labelY}" text-anchor="middle">${numberFormat.format(count)}</text>
-      <text class="histogram-place" x="${center}" y="274" text-anchor="middle">${placeLabel(place)}</text>
-    </g>`;
+      <text class="histogram-place" x="${center}" y="274" text-anchor="middle">${label}</text>
+    </a>`;
   }).join("");
 
   return `<section class="place-histogram" aria-labelledby="place-histogram-heading">
     <h3 id="place-histogram-heading">Boards by place</h3>
     <div class="place-histogram-scroll">
-      <svg class="place-histogram-chart" viewBox="0 0 ${chartWidth} 300" role="img" aria-labelledby="place-histogram-title place-histogram-description">
-        <title id="place-histogram-title">Boards by place</title>
-        <desc id="place-histogram-description">${escapeHtml(description)}</desc>
+      <svg class="place-histogram-chart" viewBox="0 0 ${chartWidth} 300" role="group" aria-labelledby="place-histogram-heading">
         ${gridLines}
         <line class="histogram-baseline" x1="20" y1="${baseline}" x2="980" y2="${baseline}" />
         ${bars}
@@ -410,16 +428,16 @@ function renderPlayer() {
       </div>`;
     }
     const body = `<span class="stat-heading"><span>${boards[board].label}</span><span class="metric-rank">${playerMetricRank(player, board)}</span></span><strong>${formatMetric(player, board)}</strong>`;
-    if (state.levelset === "metanet" && (board === "zeroes" || board === "boards")) {
-      const list = board === "zeroes" ? "zeroes" : "boards";
-      return `<a class="profile-stat" href="${playerLevelsUrl(player, list)}">${body}</a>`;
+    if (state.levelset === "metanet" && board === "boards") {
+      return `<a class="profile-stat" href="${playerLevelsUrl(player, "boards")}">${body}</a>`;
     }
-    if (state.levelset === "user" && (board === "elite" || board === "loneWolfs") && player[boards[board].metric] > 0) {
+    if (state.levelset === "user" && (board === "zeroes"
+      || ((board === "elite" || board === "loneWolfs") && player[boards[board].metric] > 0))) {
       return `<a class="profile-stat" href="${playerLevelsUrl(player, board)}">${body}</a>`;
     }
     return `<div class="profile-stat">${body}</div>`;
   };
-  const placeCounts = renderPlaceHistogram(player.placeCounts);
+  const placeCounts = renderPlaceHistogram(player);
 
   root.hidden = false;
   document.title = `${player.name} — Nv2 Leaderboards`;
@@ -432,8 +450,39 @@ function renderPlayer() {
     ${placeCounts}`;
 }
 
+function renderUserPlacements(root, player, place) {
+  const label = placeLabel(place);
+  const title = `${player.name} ${label} Levels`;
+  const entries = userPlacements?.[place];
+  const rows = Array.isArray(entries) ? entries.map(([levelId, difference]) => `<tr>
+    <td>${escapeHtml(levelId)}</td>
+    <td class="numeric-cell">${label}</td>
+    <td class="numeric-cell">${formatSignedFrames(difference)}</td>
+  </tr>`).join("") : "";
+  const message = Array.isArray(entries) || player.placeCounts?.[place] === 0
+    ? `No ${label} levels.` : "Placement data unavailable.";
+
+  root.hidden = false;
+  document.title = `${title} — Nv2 Leaderboards`;
+  root.innerHTML = `
+    <a class="back-link" href="${playerUrl(player)}">← ${escapeHtml(player.name)}</a>
+    <h2 class="player-name">${escapeHtml(title)}</h2>
+    <div class="table-scroll">
+      <table class="level-list">
+        <thead><tr>
+          <th scope="col">Level ID</th>
+          <th scope="col" class="numeric-column">Place</th>
+          <th scope="col" class="numeric-column">${place === 0 ? "Frames ahead" : "Frames behind 0th"}</th>
+        </tr></thead>
+        <tbody>${rows || `<tr><td class="table-state" colspan="3">${message}</td></tr>`}</tbody>
+      </table>
+    </div>`;
+}
+
 function renderPlayerLevels() {
   const params = currentParams();
+  const listType = params.get("list");
+  const requestedId = (params.get("id") || "").toLocaleLowerCase();
   const root = document.getElementById("player-levels-view");
   const main = document.getElementById("leaderboard-view");
   const playerRoot = document.getElementById("player-view");
@@ -443,16 +492,21 @@ function renderPlayerLevels() {
   if (levelRoot) levelRoot.hidden = true;
 
   if (state.levelset === "user") {
-    const listType = params.get("list");
-    if (listType !== "elite" && listType !== "loneWolfs") {
+    const place = userPlacementFromList(listType);
+    if (place === null && listType !== "elite" && listType !== "loneWolfs") {
       window.location.replace(playerUrl({ key: params.get("id") || "" }, state));
       return;
     }
 
-    const player = datasets.user.find((item) => item.key === (params.get("id") || "").toLocaleLowerCase());
+    const player = datasets.user.find((item) => item.key === requestedId);
     if (!player) {
       root.hidden = false;
       root.innerHTML = '<p class="table-state">Player not found in this level set.</p>';
+      return;
+    }
+
+    if (place !== null) {
+      renderUserPlacements(root, player, place);
       return;
     }
 
@@ -481,18 +535,19 @@ function renderPlayerLevels() {
     return;
   }
 
-  const player = datasets.metanet.find((item) => item.key === (params.get("id") || "").toLocaleLowerCase());
+  const player = datasets.metanet.find((item) => item.key === requestedId);
   if (!player) {
     root.hidden = false;
     root.innerHTML = '<p class="table-state">Player not found in this level set.</p>';
     return;
   }
 
-  const listType = params.get("list") === "zeroes" ? "zeroes" : "boards";
   const isZeroes = listType === "zeroes";
-  const title = `${player.name} ${isZeroes ? "0th Levels" : "Leaderboards"}`;
+  const place = placementFromList(listType);
+  const title = `${player.name} ${isZeroes ? "0th Levels" : place === null ? "Leaderboards" : `${placeLabel(place)} Levels`}`;
   const entries = player.entries
     .filter((entry) => !isZeroes || (state.zeroesMode === "ties" ? entry.isZeroWithTies : entry.place === 0))
+    .filter((entry) => place === null || entry.place === place)
     .sort((a, b) => Number(a.levelId) - Number(b.levelId));
   const frameDifference = (entry) => {
     const records = levelRecords.get(entry.levelId) || [];
@@ -534,7 +589,7 @@ function renderPlayerLevels() {
                 ? `<td class="numeric-cell">${formatSignedFrames(frameDifference(entry))}</td>`
                 : `<td class="numeric-cell">${placeLabel(entry.place)}</td><td class="numeric-cell">${formatSignedFrames(frameDifference(entry))}</td>`}
             </tr>`;
-          }).join("")}
+          }).join("") || (place === null ? "" : `<tr><td class="table-state" colspan="6">No ${placeLabel(place)} levels.</td></tr>`)}
         </tbody>
       </table>
     </div>`;
@@ -863,12 +918,24 @@ async function start() {
       if (dateNote && typeof siteMetadata.lastUpdated === "string") dateNote.textContent = `Last Updated: ${siteMetadata.lastUpdated}`;
     }
     const listType = currentParams().get("list");
-    if (document.body.dataset.page === "player-levels" && state.levelset === "user"
-      && (listType === "elite" || listType === "loneWolfs")) {
-      const detailsResponse = await fetch("user_level_details.json", { cache: "no-store" });
-      if (!detailsResponse.ok) throw new Error(`The user-level detail data returned ${detailsResponse.status}.`);
-      const detailsPayload = await detailsResponse.json();
-      userLevelDetails = detailsPayload.players || {};
+    if (route.page === "player-levels" && state.levelset === "user") {
+      if (listType === "elite" || listType === "loneWolfs") {
+        const detailsResponse = await fetch("user_level_details.json", { cache: "no-store" });
+        if (!detailsResponse.ok) throw new Error(`The user-level detail data returned ${detailsResponse.status}.`);
+        const detailsPayload = await detailsResponse.json();
+        userLevelDetails = detailsPayload.players || {};
+      } else if (userPlacementFromList(listType) !== null) {
+        const requestedId = (route.params.get("id") || "").toLocaleLowerCase();
+        const player = datasets.user.find((item) => item.key === requestedId);
+        if (player) {
+          try {
+            const response = await fetch(userPlacementPath(player.key), { cache: "no-store" });
+            if (response.ok) userPlacements = (await response.json()).players?.[player.key] || null;
+          } catch (error) {
+            console.error("Could not load the user-level placements.", error);
+          }
+        }
+      }
     }
     renderCurrentPage();
   } catch (error) {

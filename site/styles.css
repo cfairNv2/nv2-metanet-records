@@ -6,6 +6,17 @@
   font-display: swap;
 }
 
+/* Uni 05_53's hinted 8 loses its middle stroke around 12–13px. */
+@font-face {
+  font-family: "uni0553-small-eight";
+  src: url("fonts/uni0553-webfont.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0038;
+  size-adjust: 120%;
+}
+
 :root {
   color-scheme: light;
   font-family: "uni0553", monospace;
@@ -131,7 +142,7 @@ tbody tr:hover { background: rgba(255, 255, 255, .35); }
 .level-list-metanet-zeroes .level-id-cell, .level-list-metanet-boards .level-id-cell { white-space: nowrap; }
 .place-histogram { margin-top: 24px; }
 .place-histogram h3 { margin: 0 0 8px; color: var(--muted); font-size: 18px; font-weight: 400; }
-.place-histogram-scroll { overflow-x: auto; border-bottom: 1px solid var(--line); }
+.place-histogram-scroll { overflow-x: auto; border-bottom: 1px solid var(--line); container-type: inline-size; }
 .place-histogram-chart { display: block; width: 100%; height: auto; overflow: visible; }
 .histogram-gridline { stroke: var(--line); stroke-width: 1; opacity: .45; }
 .histogram-baseline { stroke: var(--ink); stroke-width: 1.5; }
@@ -160,6 +171,19 @@ tbody tr:hover { background: rgba(255, 255, 255, .35); }
 .level-data-text::-webkit-scrollbar-track { background: #eee; }
 .level-data-text::-webkit-scrollbar-thumb { min-width: 28px; border: 3px solid #eee; border-radius: 8px; background: #999; }
 
+.home-update-time, .last-updated, .player-search-status,
+.average-filter-toggle button, .average-filter-note, .metric-rank,
+.zeroes-count-label, .level-image-credit {
+  font-family: "uni0553-small-eight", "uni0553", monospace;
+}
+
+/* The chart's 18px text scales with its 1000-unit viewBox. */
+@container (640px <= width <= 775px) {
+  .histogram-value, .histogram-place {
+    font-family: "uni0553-small-eight", "uni0553", monospace;
+  }
+}
+
 @media (max-width: 850px) {
   .profile-stats-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .profile-stats-6 .profile-stat { min-height: 116px; }
@@ -172,7 +196,7 @@ tbody tr:hover { background: rgba(255, 255, 255, .35); }
   .site-header { align-items: flex-start; flex-direction: column; gap: 14px; padding: 20px 0; }
   .site-title, .player-name { font-size: 24px; }
   .site-header-tools { width: 100%; justify-content: space-between; gap: 8px; }
-  .last-updated { font-size: 10px; }
+  .last-updated { font-family: "uni0553", monospace; font-size: 10px; }
   .level-toggle { width: 100%; }
   .site-header-tools .level-toggle { width: auto; flex: 0 1 auto; }
   .level-toggle button { flex: 1; padding-inline: 6px; }
@@ -200,3 +224,10 @@ tbody tr:hover { background: rgba(255, 255, 255, .35); }
   .level-image-panel { max-width: 600px; }
   .level-page-title { font-size: 24px; }
 }
+
+.histogram-link { cursor: pointer; }
+.histogram-hit-area { fill: transparent; }
+.histogram-link:hover .histogram-hit-area,
+.histogram-link:focus-visible .histogram-hit-area { fill: var(--surface); }
+.histogram-link:focus-visible .histogram-hit-area { stroke: var(--ink); stroke-width: 2; }
+.histogram-link .histogram-place { text-decoration: underline; }
